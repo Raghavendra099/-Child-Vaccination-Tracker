@@ -1,0 +1,4 @@
+Django>=5.0.2
+qrcode[pil]>=7.4.2
+Pillow>=10.0.0
+google-generativeai>=0.7.0

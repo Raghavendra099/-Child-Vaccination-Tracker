@@ -1,0 +1,208 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ request.LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <title>Patient Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        body {
+            display: flex;
+            height: 100vh;
+            background-color: #f1f5f9;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #06A3DA;
+            color: #fff;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .sidebar h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .sidebar a:hover {
+            background-color: #028ab8;
+        }
+
+        .content {
+            flex-grow: 1;
+            padding: 30px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            max-width: 800px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: #06A3DA;
+        }
+
+        .card p {
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .topbar {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .logout-btn {
+            background-color: #f44336;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: auto;
+        }
+
+        .logout-btn:hover {
+            background-color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>{% trans "Patient Panel" %}</h2>
+        <a href="{% url 'patient_dashboard' %}">{% trans "Dashboard" %}</a>
+        <a href="{% url 'child_list' %}">{% trans "My Children" %}</a>
+        <a href="{% url 'book_vaccination' %}">{% trans "Book Vaccination" %}</a>
+        <a href="{% url 'view_bookings' %}">{% trans "My Appointments" %}</a>
+        <a href="{% url 'ai_assistant' %}">{% trans "AI Assistant" %}</a>
+        <a href="{% url 'logout' %}" class="logout-btn">{% trans "Logout" %}</a>
+    </div>
+
+    <div class="content">
+        <div class="topbar">
+            Welcome, <strong>{{ patient.username }}</strong>
+        </div>
+
+        <div class="card">
+            <h3>{% trans "Profile Info" %}</h3>
+            <p><strong>{% trans "Email:" %}</strong> {{ patient.email }}</p>
+            <p><strong>{% trans "Role:" %}</strong> {{ patient.role|title }}</p>
+        </div>
+
+        <div class="card">
+            <h3>{% trans "My Children" %}</h3>
+            {% if children %}
+            <ul>
+                {% for child in children %}
+                <li><a href="{% url 'child_profile' child.id %}">{{ child.name }}</a> - {% trans "DOB" %}: {{ child.date_of_birth }}</li>
+                {% endfor %}
+            </ul>
+            <a href="{% url 'child_list' %}" style="background-color: #06A3DA; color: white; padding: 8px 16px; text-decoration: none; border-radius: 5px;">{% trans "Manage Children" %}</a>
+            {% else %}
+            <p>{% trans "No children added yet." %}</p>
+            <a href="{% url 'child_add' %}" style="background-color: #4CAF50; color: white; padding: 8px 16px; text-decoration: none; border-radius: 5px;">{% trans "Add Child" %}</a>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h3>{% trans "Upcoming Appointments" %}
+            
+    {% if bookings %}
+        <div style="margin-bottom: 20px;">
+            <h4 style="color: #d48806; margin-bottom: 10px;">{% trans "Pending Appointments" %} ({{ pending_bookings.count }})</h4>
+            {% if pending_bookings %}
+                <table class="booking-table">
+                    <thead>
+                        <tr>
+                            <th>{% trans "Vaccination" %}</th>
+                            <th>{% trans "Booking Date" %}</th>
+                            <th>{% trans "Child Age" %}</th>
+                            <th>{% trans "Polio (Last 6M)" %}</th>
+                            <th>{% trans "Status" %}</th>
+                            <th>{% trans "Requested On" %}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for booking in pending_bookings %}
+                        <tr>
+                            <td>{{ booking.vaccination.name }}</td>
+                            <td>{{ booking.booking_date }}</td>
+                            <td>{{ booking.child_age|default:"-" }}</td>
+                            <td>{% if booking.polio_last_6_months %}Yes{% else %}No{% endif %}</td>
+                            <td class="status {{ booking.status }}">{{ booking.status|title }}</td>
+                            <td>{{ booking.created_at|date:"Y-m-d H:i" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p style="color: #666; font-style: italic;">{% trans "No pending appointments." %}</p>
+            {% endif %}
+        </div>
+
+        <div>
+            <h4 style="color: #52c41a; margin-bottom: 10px;">{% trans "Approved Appointments" %} ({{ approved_bookings.count }})</h4>
+            {% if approved_bookings %}
+                <table class="booking-table">
+                    <thead>
+                        <tr>
+                            <th>Vaccination</th>
+                            <th>Booking Date</th>
+                            <th>Child Age</th>
+                            <th>Polio (Last 6M)</th>
+                            <th>Status</th>
+                            <th>Requested On</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for booking in approved_bookings %}
+                        <tr>
+                            <td>{{ booking.vaccination.name }}</td>
+                            <td>{{ booking.booking_date }}</td>
+                            <td>{{ booking.child_age|default:"-" }}</td>
+                            <td>{% if booking.polio_last_6_months %}Yes{% else %}No{% endif %}</td>
+                            <td class="status {{ booking.status }}">{{ booking.status|title }}</td>
+                            <td>{{ booking.created_at|date:"Y-m-d H:i" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p style="color: #666; font-style: italic;">{% trans "No approved appointments." %}</p>
+            {% endif %}
+        </div>
+    {% else %}
+        <p class="no-records">{% trans "You have not booked any vaccinations yet." %}</p>
+        <div style="text-align: center; margin-top: 15px;">
+            <a href="{% url 'book_vaccination' %}" style="background-color: #06A3DA; color: white; padding: 8px 16px; text-decoration: none; border-radius: 5px;">{% trans "Book Your First Vaccination" %}</a>
+        </div>
+    {% endif %}
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,207 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ request.LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ child.name }} - {% trans "Digital Health Card" %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #06A3DA;
+            --secondary: #EEF9FF;
+            --dark: #2C3E50;
+            --light: #FFFFFF;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Nunito', sans-serif; }
+        body { background-color: #f1f5f9; }
+        header {
+            background-color: var(--primary);
+            color: var(--light);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo i { font-size: 1.5rem; }
+        .logo h1 { font-size: 1.3rem; }
+        nav a {
+            color: var(--light);
+            margin-left: 15px;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 6px 10px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        nav a:hover { background-color: rgba(255,255,255,0.2); }
+        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+        .header {
+            background: var(--primary); color: white; padding: 25px;
+            border-radius: 12px 12px 0 0;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .header h1 { font-size: 24px; }
+        .badge {
+            background: white; color: var(--primary); padding: 5px 15px;
+            border-radius: 20px; font-weight: bold; font-size: 14px;
+        }
+        .card {
+            background: #fff; padding: 25px; border-radius: 0 0 12px 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px;
+        }
+        .card h3 { color: var(--primary); margin-bottom: 15px; }
+        .profile-grid {
+            display: grid; grid-template-columns: 1fr 2fr; gap: 30px;
+        }
+        .qr-section {
+            text-align: center; padding: 20px;
+        }
+        .qr-section img {
+            width: 180px; height: 180px; margin-bottom: 10px;
+        }
+        .info-row {
+            display: flex; justify-content: space-between;
+            padding: 12px 0; border-bottom: 1px solid #eee;
+        }
+        .info-row:last-child { border-bottom: none; }
+        table {
+            width: 100%; border-collapse: collapse; margin-top: 10px;
+        }
+        th, td {
+            padding: 10px; border: 1px solid #ddd; text-align: left;
+        }
+        th { background-color: var(--primary); color: white; }
+        .footer {
+            text-align: center; margin: 20px 0; color: #888;
+        }
+        .alert {
+            background: #fff3cd; border: 1px solid #ffc107;
+            padding: 15px; border-radius: 8px; margin-bottom: 20px;
+            color: #856404;
+        }
+        @media (max-width: 768px) {
+            .profile-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-syringe"></i>
+            <h1>Child Vaccination Tracker</h1>
+        </div>
+        <nav>
+            <a href="{% url 'index' %}">Home</a>
+            <a href="{% url 'doctors_list' %}">Our Doctors</a>
+            <a href="{% url 'login' %}">Login</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="alert">
+            <strong>{% trans "Confidential Health Information" %}</strong><br>
+            {% trans "This page contains protected health information. Access is logged for security purposes." %}
+        </div>
+
+        <div class="header">
+            <div>
+                <h1>{{ child.name }}</h1>
+                <p>{% trans "Digital Health Card" %}</p>
+            </div>
+            <span class="badge">{{ child.unique_id }}</span>
+        </div>
+
+        <div class="card">
+            <div class="profile-grid">
+                <div class="qr-section">
+                    {% if child.qr_code %}
+                    <img src="{{ child.qr_code.url }}" alt="{% trans 'QR Code' %}">
+                    <p><small>{% trans "Verified Digital Health Card" %}</small></p>
+                    {% endif %}
+                </div>
+
+                <div>
+                    <h3>{% trans "Basic Information" %}</h3>
+                    <div class="info-row">
+                        <span><strong>{% trans "Date of Birth" %}</strong></span>
+                        <span>{{ child.date_of_birth }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span><strong>{% trans "Gender" %}</strong></span>
+                        <span>{{ child.get_gender_display }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span><strong>{% trans "Blood Group" %}</strong></span>
+                        <span>{{ child.blood_group|default:"-" }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>{% trans "Growth History" %}</h3>
+            {% if growth_records %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>{% trans "Date" %}</th>
+                        <th>{% trans "Height (cm)" %}</th>
+                        <th>{% trans "Weight (kg)" %}</th>
+                        <th>{% trans "BMI" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in growth_records %}
+                    <tr>
+                        <td>{{ record.recorded_date }}</td>
+                        <td>{{ record.height_cm }}</td>
+                        <td>{{ record.weight_kg }}</td>
+                        <td>{{ record.bmi|default:"-" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p>{% trans "No growth records available." %}</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h3>{% trans "Vaccination Records" %}</h3>
+            {% if bookings %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>{% trans "Vaccine" %}</th>
+                        <th>{% trans "Scheduled Date" %}</th>
+                        <th>{% trans "Status" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.vaccination.name }}</td>
+                        <td>{{ booking.booking_date }}</td>
+                        <td>{{ booking.get_status_display }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p>{% trans "No vaccination records available." %}</p>
+            {% endif %}
+        </div>
+
+        <div class="footer">
+            <p>{% trans "Powered by Child Vaccination Management System" %}</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,265 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ request.LANGUAGE_CODE }}">
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #06A3DA;
+            color: #fff;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            height: 100vh;
+        }
+
+        .sidebar h2 {
+            margin-top: 0;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 8px;
+            transition: background 0.2s;
+            display: block;
+        }
+
+        .sidebar a:hover {
+            background-color: #028ab8;
+        }
+
+        .logout-btn {
+            background-color: #f44336;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: auto;
+        }
+
+        .logout-btn:hover {
+            background-color: #d32f2f;
+        }
+
+        .main {
+            flex: 1;
+            padding: 30px;
+            background: #f9f9f9;
+        }
+
+        .card {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1, h2, h3 {
+            color: #06A3DA;
+            margin-top: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .btn {
+            padding: 8px 12px;
+            background-color: #06A3DA;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+        }
+
+        .actions a {
+            margin-right: 10px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>{% trans "Admin Panel" %}</h2>
+        <a href="{% url 'admin_dashboard' %}">{% trans "Dashboard" %}</a>
+        <a href="{% url 'child_list' %}">{% trans "View Children" %}</a>
+        <a href="{% url 'admin_book_vaccination' %}">{% trans "Book Vaccination for Patient" %}</a>
+        <a href="{% url 'add_vaccination' %}">{% trans "Add Vaccination" %}</a>
+        <a href="{% url 'list_vaccinations' %}">{% trans "View Vaccinations" %}</a>
+        <a href="{% url 'logout' %}" class="logout-btn">{% trans "Logout" %}</a>
+    </div>
+
+    <div class="main">
+        <h1>Welcome, Admin!</h1>
+
+        <div class="card">
+            <h2>{% trans "Total Doctors:" %} {{ total_doctors }}</h2>
+            <h2>{% trans "Total Patients:" %} {{ total_patients }}</h2>
+            <h2>{% trans "Total Children:" %} {{ total_children }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Registered Doctors</h3>
+            <table>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>City</th>
+                    <th>Mobile No</th>
+                </tr>
+                {% for doctor in doctors %}
+                <tr>
+                    <td>{{ doctor.username }}</td>
+                    <td>{{ doctor.email }}</td>
+                    <td>{{ doctor.city|default:"-" }}</td>
+                    <td>{{ doctor.mobile_no|default:"-" }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4">No doctors registered.</td></tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <div class="card">
+            <h3>Registered Patients</h3>
+            <table>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>City</th>
+                    <th>Mobile No</th>
+                </tr>
+                {% for patient in patients %}
+                <tr>
+                    <td>{{ patient.username }}</td>
+                    <td>{{ patient.email }}</td>
+                    <td>{{ patient.city|default:"-" }}</td>
+                    <td>{{ patient.mobile_no|default:"-" }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4">No patients registered.</td></tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <div class="card">
+            <h3>Vaccinations</h3>
+            <a href="{% url 'add_vaccination' %}" class="btn">+ Add New Vaccination</a>
+            <br><br>
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Dosage</th>
+                    <th>Actions</th>
+                </tr>
+                {% for vaccine in vaccinations %}
+                <tr>
+                    <td>{{ vaccine.name }}</td>
+                    <td>{{ vaccine.description }}</td>
+                    <td>{{ vaccine.dosage }}</td>
+                    <td class="actions">
+                        <a href="{% url 'edit_vaccination' vaccine.id %}" class="btn">Edit</a>
+                        <a href="{% url 'delete_vaccination' vaccine.id %}" class="btn btn-danger" onclick="return confirm('Delete this vaccine?')">Delete</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4">No vaccinations added yet.</td></tr>
+                {% endfor %}
+            </table>
+        </div>
+        <h2>Admin Dashboard - All Bookings & Patient Assignments</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Patient</th>
+            <th>Vaccination</th>
+            <th>Booking Date</th>
+            <th>Child Age</th>
+            <th>Polio (Last 6M)</th>
+            <th>Details</th>
+            <th>Status</th>
+            <th>Assigned Doctor</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for booking in all_bookings %}
+        <tr>
+            <td>{{ booking.patient.username }} ({{ booking.patient.email }})</td>
+            <td>{{ booking.vaccination.name }}</td>
+            <td>{{ booking.booking_date }}</td>
+            <td>{{ booking.child_age|default:"-" }}</td>
+            <td>{% if booking.polio_last_6_months %}Yes{% else %}No{% endif %}</td>
+            <td>{{ booking.appointment_details|default:"-"|truncatechars:30 }}</td>
+            <td>
+                {% if booking.status == 'pending' %}
+                    <span style="padding: 4px 8px; border-radius: 4px; font-size: 12px; background-color: #fff3cd; color: #856404;">{{ booking.status|title }}</span>
+                {% elif booking.status == 'approved' %}
+                    <span style="padding: 4px 8px; border-radius: 4px; font-size: 12px; background-color: #d4edda; color: #155724;">{{ booking.status|title }}</span>
+                {% elif booking.status == 'completed' %}
+                    <span style="padding: 4px 8px; border-radius: 4px; font-size: 12px; background-color: #cce5ff; color: #004085;">{{ booking.status|title }}</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if booking.assigned_doctor %}
+                    {{ booking.assigned_doctor.username }}
+                {% else %}
+                    <em>Not assigned</em>
+                {% endif %}
+            </td>
+            <td>
+                {% if booking.status == 'pending' and not booking.assigned_doctor %}
+                    <form method="post" style="display:inline;">
+                        {% csrf_token %}
+                        <input type="hidden" name="booking_id" value="{{ booking.id }}">
+                        <select name="doctor_id" required style="margin-right: 5px;">
+                            <option value="">Select Doctor</option>
+                            {% for doctor in doctors %}
+                            <option value="{{ doctor.id }}">{{ doctor.username }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit" class="btn">Assign</button>
+                    </form>
+                {% else %}
+                    <em>N/A</em>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="9">No bookings found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,151 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ request.LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{% trans "Add Child" %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Nunito', sans-serif;
+            display: flex;
+            height: 100vh;
+            background-color: #f1f5f9;
+        }
+        .sidebar {
+            width: 250px;
+            background-color: #06A3DA;
+            color: #fff;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .sidebar h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+        .sidebar a:hover {
+            background-color: #028ab8;
+        }
+        .logout-btn {
+            background-color: #f44336;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: auto;
+        }
+        .logout-btn:hover {
+            background-color: #d32f2f;
+        }
+        .content {
+            flex-grow: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+        .card {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        h2 {
+            text-align: center;
+            color: #06A3DA;
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #333;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: 'Nunito', sans-serif;
+        }
+        input:focus, select:focus {
+            border-color: #06A3DA;
+            outline: none;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #06A3DA;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #028ab8;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>{% trans "Patient Panel" %}</h2>
+        <a href="{% url 'patient_dashboard' %}">{% trans "Dashboard" %}</a>
+        <a href="{% url 'child_list' %}">{% trans "My Children" %}</a>
+        <a href="{% url 'book_vaccination' %}">{% trans "Book Vaccination" %}</a>
+        <a href="{% url 'view_bookings' %}">{% trans "My Appointments" %}</a>
+        <a href="{% url 'ai_assistant' %}">{% trans "AI Assistant" %}</a>
+        <a href="{% url 'logout' %}" class="logout-btn">{% trans "Logout" %}</a>
+    </div>
+
+    <div class="content">
+        <div class="card">
+            <h2>{% trans "Add Child - Digital Health Card" %}</h2>
+            <form method="POST">
+                {% csrf_token %}
+                <label for="name">{% trans "Child's Full Name" %}</label>
+                <input type="text" id="name" name="name" required placeholder="{% trans 'Enter full name' %}">
+
+                <label for="date_of_birth">{% trans "Date of Birth" %}</label>
+                <input type="date" id="date_of_birth" name="date_of_birth" required>
+
+                <label for="gender">{% trans "Gender" %}</label>
+                <select id="gender" name="gender" required>
+                    <option value="male">{% trans "Male" %}</option>
+                    <option value="female">{% trans "Female" %}</option>
+                    <option value="other">{% trans "Other" %}</option>
+                </select>
+
+                <label for="blood_group">{% trans "Blood Group (Optional)" %}</label>
+                <select id="blood_group" name="blood_group">
+                    <option value="">{% trans "Select" %}</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                </select>
+
+                <button type="submit">{% trans "Create Digital Health Card" %}</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

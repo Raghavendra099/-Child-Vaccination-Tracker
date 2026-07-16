@@ -1,0 +1,374 @@
+# Hindi translations
+msgid ""
+msgstr ""
+"Project-Id-Version: Child Vaccination System\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "My Children - Digital Health Cards"
+msgstr "मेरे बच्चे - डिजिटल हेल्थ कार्ड"
+
+msgid "Patient Panel"
+msgstr "रोगी पैनल"
+
+msgid "Dashboard"
+msgstr "डैशबोर्ड"
+
+msgid "My Children"
+msgstr "मेरे बच्चे"
+
+msgid "Book Vaccination"
+msgstr "टीका बुक करें"
+
+msgid "My Appointments"
+msgstr "मेरे अपॉइंटमेंट"
+
+msgid "Logout"
+msgstr "लॉग आउट"
+
+msgid "Manage digital health cards for your children"
+msgstr "अपने बच्चों के लिए डिजिटल हेल्थ कार्ड प्रबंधित करें"
+
+msgid "Add Child"
+msgstr "बच्चा जोड़ें"
+
+msgid "Unique ID:"
+msgstr "यूनिक आईडी:"
+
+msgid "DOB:"
+msgstr "जन्म तिथि:"
+
+msgid "Gender:"
+msgstr "लिंग:"
+
+msgid "Blood Group:"
+msgstr "ब्लड ग्रुप:"
+
+msgid "View Profile"
+msgstr "प्रोफाइल देखें"
+
+msgid "Edit"
+msgstr "संपादित करें"
+
+msgid "Growth Chart"
+msgstr "ग्रोथ चार्ट"
+
+msgid "No children added yet"
+msgstr "अभी तक कोई बच्चा नहीं जोड़ा गया"
+
+msgid "Click 'Add Child' to create a digital health card with QR code."
+msgstr "QR कोड के साथ डिजिटल हेल्थ कार्ड बनाने के लिए 'बच्चा जोड़ें' पर क्लिक करें।"
+
+msgid "Add Child - Digital Health Card"
+msgstr "बच्चा जोड़ें - डिजिटल हेल्थ कार्ड"
+
+msgid "Child's Full Name"
+msgstr "बच्चे का पूरा नाम"
+
+msgid "Enter full name"
+msgstr "पूरा नाम दर्ज करें"
+
+msgid "Date of Birth"
+msgstr "जन्म की तारीख"
+
+msgid "Gender"
+msgstr "लिंग"
+
+msgid "Male"
+msgstr "पुरुष"
+
+msgid "Female"
+msgstr "महिला"
+
+msgid "Other"
+msgstr "अन्य"
+
+msgid "Blood Group (Optional)"
+msgstr "ब्लड ग्रुप (वैकल्पिक)"
+
+msgid "Select"
+msgstr "चुनें"
+
+msgid "Create Digital Health Card"
+msgstr "डिजिटल हेल्थ कार्ड बनाएं"
+
+msgid "Back to Children List"
+msgstr "बच्चों की सूची पर वापस जाएं"
+
+msgid "Digital Health Card"
+msgstr "डिजिटल हेल्थ कार्ड"
+
+msgid "QR Code"
+msgstr "क्यूआर कोड"
+
+msgid "Scan this QR code to view health records"
+msgstr "हेल्थ रिकॉर्ड देखने के लिए इस QR कोड को स्कैन करें"
+
+msgid "Basic Information"
+msgstr "बुनियादी जानकारी"
+
+msgid "Name"
+msgstr "नाम"
+
+msgid "Blood Group"
+msgstr "ब्लड ग्रुप"
+
+msgid "Not specified"
+msgstr "निर्दिष्ट नहीं"
+
+msgid "Parent"
+msgstr "अभिभावक"
+
+msgid "Growth Records"
+msgstr "ग्रोथ रिकॉर्ड्स"
+
+msgid "Date"
+msgstr "तारीख"
+
+msgid "Height (cm)"
+msgstr "ऊंचाई (सेमी)"
+
+msgid "Weight (kg)"
+msgstr "वजन (किलो)"
+
+msgid "BMI"
+msgstr "बीएमआई"
+
+msgid "Notes"
+msgstr "नोट्स"
+
+msgid "No growth records yet."
+msgstr "अभी तक कोई ग्रोथ रिकॉर्ड नहीं।"
+
+msgid "Add first record"
+msgstr "पहला रिकॉर्ड जोड़ें"
+
+msgid "Vaccination History"
+msgstr "टीकाकरण इतिहास"
+
+msgid "Vaccine"
+msgstr "टीका"
+
+msgid "Status"
+msgstr "स्थिति"
+
+msgid "No vaccination bookings yet."
+msgstr "अभी तक कोई टीका बुकिंग नहीं।"
+
+msgid "Edit Child Profile"
+msgstr "बच्चे की प्रोफाइल संपादित करें"
+
+msgid "Update Profile"
+msgstr "प्रोफाइल अपडेट करें"
+
+msgid "Back to Profile"
+msgstr "प्रोफाइल पर वापस जाएं"
+
+msgid "Add Growth Record"
+msgstr "ग्रोथ रिकॉर्ड जोड़ें"
+
+msgid "e.g. 85.5"
+msgstr "जैसे 85.5"
+
+msgid "e.g. 12.3"
+msgstr "जैसे 12.3"
+
+msgid "Recorded Date"
+msgstr "रिकॉर्ड की तारीख"
+
+msgid "Notes (Optional)"
+msgstr "नोट्स (वैकल्पिक)"
+
+msgid "Any observations or notes"
+msgstr "कोई भी टिप्पणी या नोट्स"
+
+msgid "Save Record"
+msgstr "रिकॉर्ड सेव करें"
+
+msgid "Growth Monitoring Dashboard"
+msgstr "ग्रोथ मॉनिटरिंग डैशबोर्ड"
+
+msgid "Add Record"
+msgstr "रिकॉर्ड जोड़ें"
+
+msgid "Latest Height"
+msgstr "नवीनतम ऊंचाई"
+
+msgid "Latest Weight"
+msgstr "नवीनतम वजन"
+
+msgid "Latest BMI"
+msgstr "नवीनतम बीएमआई"
+
+msgid "Height & Weight Trend"
+msgstr "ऊंचाई और वजन का रुझान"
+
+msgid "BMI Trend"
+msgstr "बीएमआई रुझान"
+
+msgid "No Growth Data Available"
+msgstr "कोई ग्रोथ डेटा उपलब्ध नहीं"
+
+msgid "Start tracking your child's growth by adding the first record."
+msgstr "पहला रिकॉर्ड जोड़कर अपने बच्चे के विकास को ट्रैक करना शुरू करें।"
+
+msgid "Add First Record"
+msgstr "पहला रिकॉर्ड जोड़ें"
+
+msgid "Confidential Health Information"
+msgstr "गोपनीय स्वास्थ्य जानकारी"
+
+msgid "This page contains protected health information. Access is logged for security purposes."
+msgstr "इस पेज में संरक्षित स्वास्थ्य जानकारी है। सुरक्षा उद्देश्यों के लिए एक्सेस लॉग किया गया है।"
+
+msgid "Verified Digital Health Card"
+msgstr "सत्यापित डिजिटल हेल्थ कार्ड"
+
+msgid "Growth History"
+msgstr "ग्रोथ इतिहास"
+
+msgid "Vaccination Records"
+msgstr "टीकाकरण रिकॉर्ड्स"
+
+msgid "Scheduled Date"
+msgstr "निर्धारित तारीख"
+
+msgid "Powered by Child Vaccination Management System"
+msgstr "चाइल्ड वैक्सीनेशन मैनेजमेंट सिस्टम द्वारा संचालित"
+
+msgid "Passwords do not match."
+msgstr "पासवर्ड मेल नहीं खाते।"
+
+msgid "Username already exists."
+msgstr "उपयोगकर्ता नाम पहले से मौजूद है।"
+
+msgid "Doctor registered successfully."
+msgstr "डॉक्टर सफलतापूर्वक पंजीकृत।"
+
+msgid "Patient registered successfully."
+msgstr "रोगी सफलतापूर्वक पंजीकृत।"
+
+msgid "Invalid role."
+msgstr "अमान्य भूमिका।"
+
+msgid "Invalid credentials."
+msgstr "अमान्य प्रमाण पत्र।"
+
+msgid "Vaccination added successfully."
+msgstr "टीका सफलतापूर्वक जोड़ा गया।"
+
+msgid "Vaccination updated successfully."
+msgstr "टीका सफलतापूर्वक अपडेट किया गया।"
+
+msgid "Vaccination deleted successfully."
+msgstr "टीका सफलतापूर्वक हटाया गया।"
+
+msgid "Vaccination booked successfully! Your appointment is pending approval."
+msgstr "टीका सफलतापूर्वक बुक किया गया! आपका अपॉइंटमेंट अनुमोदन के लिए लंबित है।"
+
+msgid "Booking approved successfully."
+msgstr "बुकिंग सफलतापूर्वक अनुमोदित।"
+
+msgid "Booking rejected successfully."
+msgstr "बुकिंग सफलतापूर्वक अस्वीकृत।"
+
+msgid "Booking accepted successfully."
+msgstr "बुकिंग सफलतापूर्वक स्वीकार की गई।"
+
+msgid "This booking is already processed."
+msgstr "यह बुकिंग पहले ही प्रोसेस की जा चुकी है।"
+
+msgid "Vaccination booked successfully for patient!"
+msgstr "रोगी के लिए टीका सफलतापूर्वक बुक किया गया!"
+
+msgid "Child added successfully. Digital Health Card generated."
+msgstr "बच्चा सफलतापूर्वक जोड़ा गया। डिजिटल हेल्थ कार्ड जनरेट किया गया।"
+
+msgid "Child profile updated successfully."
+msgstr "बच्चे की प्रोफाइल सफलतापूर्वक अपडेट की गई।"
+
+msgid "Child profile deleted successfully."
+msgstr "बच्चे की प्रोफाइल सफलतापूर्वक हटाई गई।"
+
+msgid "Growth record added successfully."
+msgstr "ग्रोथ रिकॉर्ड सफलतापूर्वक जोड़ा गया।"
+
+msgid "Profile Info"
+msgstr "प्रोफाइल जानकारी"
+
+msgid "Email:"
+msgstr "ईमेल:"
+
+msgid "Role:"
+msgstr "भूमिका:"
+
+msgid "No children added yet."
+msgstr "अभी तक कोई बच्चा नहीं जोड़ा गया।"
+
+msgid "Manage Children"
+msgstr "बच्चों का प्रबंधन करें"
+
+msgid "Upcoming Appointments"
+msgstr "आगामी अपॉइंटमेंट"
+
+msgid "Pending Appointments"
+msgstr "लंबित अपॉइंटमेंट"
+
+msgid "Booking Date"
+msgstr "बुकिंग तारीख"
+
+msgid "Requested On"
+msgstr "अनुरोधित तिथि"
+
+msgid "No pending appointments."
+msgstr "कोई लंबित अपॉइंटमेंट नहीं।"
+
+msgid "Approved Appointments"
+msgstr "अनुमोदित अपॉइंटमेंट"
+
+msgid "No approved appointments."
+msgstr "कोई अनुमोदित अपॉइंटमेंट नहीं।"
+
+msgid "You have not booked any vaccinations yet."
+msgstr "आपने अभी तक कोई टीका बुक नहीं किया है।"
+
+msgid "Book Your First Vaccination"
+msgstr "अपना पहला टीका बुक करें"
+
+msgid "Ask AI for Health Tips"
+msgstr "AI से हेल्थ टिप्स पूछें"
+
+msgid "Ask a health-related question..."
+msgstr "एक स्वास्थ्य संबंधी प्रश्न पूछें..."
+
+msgid "Get Answer"
+msgstr "उत्तर प्राप्त करें"
+
+msgid "AI Answer:"
+msgstr "AI उत्तर:"
+
+msgid "Admin Panel"
+msgstr "एडमिन पैनल"
+
+msgid "View Children"
+msgstr "बच्चे देखें"
+
+msgid "Book Vaccination for Patient"
+msgstr "रोगी के लिए टीका बुक करें"
+
+msgid "Add Vaccination"
+msgstr "टीका जोड़ें"
+
+msgid "View Vaccinations"
+msgstr "टीके देखें"
+
+msgid "Total Doctors:"
+msgstr "कुल डॉक्टर:"
+
+msgid "Total Patients:"
+msgstr "कुल रोगी:"
+
+msgid "Total Children:"
+msgstr "कुल बच्चे:"

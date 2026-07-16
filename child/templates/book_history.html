@@ -1,0 +1,43 @@
+<h2>Your Pending Bookings</h2>
+{% if pending_bookings %}
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Vaccine</th>
+        <th>Booking Date</th>
+        <th>Status</th>
+    </tr>
+    {% for booking in pending_bookings %}
+    <tr>
+        <td>{{ booking.vaccination.name }}</td>
+        <td>{{ booking.booking_date }}</td>
+        <td>{{ booking.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No pending bookings.</p>
+{% endif %}
+
+<hr>
+
+<h2>Your Accepted Bookings</h2>
+{% if approved_bookings %}
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Vaccine</th>
+        <th>Booking Date</th>
+        <th>Doctor</th>
+        <th>Status</th>
+    </tr>
+    {% for booking in approved_bookings %}
+    <tr>
+        <td>{{ booking.vaccination.name }}</td>
+        <td>{{ booking.booking_date }}</td>
+        <td>{{ booking.assigned_doctor.get_full_name }}</td>
+        <td>{{ booking.status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No accepted bookings yet.</p>
+{% endif %}

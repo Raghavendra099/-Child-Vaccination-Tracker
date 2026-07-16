@@ -1,0 +1,164 @@
+{% load i18n %}
+<!DOCTYPE html>
+<html lang="{{ request.LANGUAGE_CODE }}">
+<head>
+    <meta charset="UTF-8">
+    <title>{% trans "Book Vaccination for Patient" %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Nunito', sans-serif;
+            display: flex;
+            height: 100vh;
+            background-color: #f1f5f9;
+        }
+        .sidebar {
+            width: 250px;
+            background-color: #06A3DA;
+            color: #fff;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .sidebar h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+        .sidebar a:hover {
+            background-color: #028ab8;
+        }
+        .logout-btn {
+            background-color: #f44336;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: auto;
+        }
+        .logout-btn:hover {
+            background-color: #d32f2f;
+        }
+        .content {
+            flex-grow: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+        .card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        h2 {
+            color: #06A3DA;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #333;
+        }
+        select, input[type="date"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: 'Nunito', sans-serif;
+        }
+        select:focus, input:focus {
+            border-color: #06A3DA;
+            outline: none;
+        }
+        .btn {
+            background-color: #06A3DA;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background-color: #028ab8;
+        }
+        .alert {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>{% trans "Admin Panel" %}</h2>
+        <a href="{% url 'admin_dashboard' %}">{% trans "Dashboard" %}</a>
+        <a href="{% url 'child_list' %}">{% trans "View Children" %}</a>
+        <a href="{% url 'admin_book_vaccination' %}">{% trans "Book for Patient" %}</a>
+        <a href="{% url 'add_vaccination' %}">{% trans "Add Vaccination" %}</a>
+        <a href="{% url 'list_vaccinations' %}">{% trans "View Vaccinations" %}</a>
+        <a href="{% url 'logout' %}" class="logout-btn">{% trans "Logout" %}</a>
+    </div>
+
+    <div class="content">
+        <div class="card">
+            <h2>{% trans "Book Vaccination for Patient" %}</h2>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="patient_id">{% trans "Select Patient:" %}</label>
+                    <select name="patient_id" id="patient_id" required>
+                        <option value="">{% trans "Choose a patient..." %}</option>
+                        {% for patient in patients %}
+                        <option value="{{ patient.id }}">{{ patient.username }} ({{ patient.email }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="vaccination_id">{% trans "Select Vaccination:" %}</label>
+                    <select name="vaccination_id" id="vaccination_id" required>
+                        <option value="">{% trans "Choose a vaccination..." %}</option>
+                        {% for vaccine in vaccinations %}
+                        <option value="{{ vaccine.id }}">{{ vaccine.name }} - {{ vaccine.dosage }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="booking_date">{% trans "Booking Date:" %}</label>
+                    <input type="date" name="booking_date" id="booking_date" required>
+                </div>
+                <button type="submit" class="btn">{% trans "Book Vaccination" %}</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

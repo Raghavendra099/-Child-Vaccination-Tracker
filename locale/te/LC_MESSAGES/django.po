@@ -1,0 +1,389 @@
+# English translations
+msgid ""
+msgstr ""
+"Project-Id-Version: Child Vaccination System\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "My Children - Digital Health Cards"
+msgstr "My Children - Digital Health Cards"
+
+msgid "Patient Panel"
+msgstr "Patient Panel"
+
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "My Children"
+msgstr "My Children"
+
+msgid "Book Vaccination"
+msgstr "Book Vaccination"
+
+msgid "My Appointments"
+msgstr "My Appointments"
+
+msgid "Logout"
+msgstr "Logout"
+
+msgid "My Children"
+msgstr "My Children"
+
+msgid "Manage digital health cards for your children"
+msgstr "Manage digital health cards for your children"
+
+msgid "Add Child"
+msgstr "Add Child"
+
+msgid "Unique ID:"
+msgstr "Unique ID:"
+
+msgid "DOB:"
+msgstr "DOB:"
+
+msgid "Gender:"
+msgstr "Gender:"
+
+msgid "Blood Group:"
+msgstr "Blood Group:"
+
+msgid "View Profile"
+msgstr "View Profile"
+
+msgid "Edit"
+msgstr "Edit"
+
+msgid "Growth Chart"
+msgstr "Growth Chart"
+
+msgid "No children added yet"
+msgstr "No children added yet"
+
+msgid "Click 'Add Child' to create a digital health card with QR code."
+msgstr "Click 'Add Child' to create a digital health card with QR code."
+
+msgid "Add Child - Digital Health Card"
+msgstr "Add Child - Digital Health Card"
+
+msgid "Child's Full Name"
+msgstr "Child's Full Name"
+
+msgid "Enter full name"
+msgstr "Enter full name"
+
+msgid "Date of Birth"
+msgstr "Date of Birth"
+
+msgid "Gender"
+msgstr "Gender"
+
+msgid "Male"
+msgstr "Male"
+
+msgid "Female"
+msgstr "Female"
+
+msgid "Other"
+msgstr "Other"
+
+msgid "Blood Group (Optional)"
+msgstr "Blood Group (Optional)"
+
+msgid "Select"
+msgstr "Select"
+
+msgid "Create Digital Health Card"
+msgstr "Create Digital Health Card"
+
+msgid "Back to Children List"
+msgstr "Back to Children List"
+
+msgid "Digital Health Card"
+msgstr "Digital Health Card"
+
+msgid "QR Code"
+msgstr "QR Code"
+
+msgid "Scan this QR code to view health records"
+msgstr "Scan this QR code to view health records"
+
+msgid "Basic Information"
+msgstr "Basic Information"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "Date of Birth"
+msgstr "Date of Birth"
+
+msgid "Blood Group"
+msgstr "Blood Group"
+
+msgid "Not specified"
+msgstr "Not specified"
+
+msgid "Parent"
+msgstr "Parent"
+
+msgid "Growth Records"
+msgstr "Growth Records"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Height (cm)"
+msgstr "Height (cm)"
+
+msgid "Weight (kg)"
+msgstr "Weight (kg)"
+
+msgid "BMI"
+msgstr "BMI"
+
+msgid "Notes"
+msgstr "Notes"
+
+msgid "No growth records yet."
+msgstr "No growth records yet."
+
+msgid "Add first record"
+msgstr "Add first record"
+
+msgid "Vaccination History"
+msgstr "Vaccination History"
+
+msgid "Vaccine"
+msgstr "Vaccine"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "No vaccination bookings yet."
+msgstr "No vaccination bookings yet."
+
+msgid "Edit Child Profile"
+msgstr "Edit Child Profile"
+
+msgid "Update Profile"
+msgstr "Update Profile"
+
+msgid "Back to Profile"
+msgstr "Back to Profile"
+
+msgid "Add Growth Record"
+msgstr "Add Growth Record"
+
+msgid "Height (cm)"
+msgstr "Height (cm)"
+
+msgid "e.g. 85.5"
+msgstr "e.g. 85.5"
+
+msgid "Weight (kg)"
+msgstr "Weight (kg)"
+
+msgid "e.g. 12.3"
+msgstr "e.g. 12.3"
+
+msgid "Recorded Date"
+msgstr "Recorded Date"
+
+msgid "Notes (Optional)"
+msgstr "Notes (Optional)"
+
+msgid "Any observations or notes"
+msgstr "Any observations or notes"
+
+msgid "Save Record"
+msgstr "Save Record"
+
+msgid "Growth Monitoring Dashboard"
+msgstr "Growth Monitoring Dashboard"
+
+msgid "Add Record"
+msgstr "Add Record"
+
+msgid "Back to Profile"
+msgstr "Back to Profile"
+
+msgid "Latest Height"
+msgstr "Latest Height"
+
+msgid "Latest Weight"
+msgstr "Latest Weight"
+
+msgid "Latest BMI"
+msgstr "Latest BMI"
+
+msgid "Height & Weight Trend"
+msgstr "Height & Weight Trend"
+
+msgid "BMI Trend"
+msgstr "BMI Trend"
+
+msgid "No Growth Data Available"
+msgstr "No Growth Data Available"
+
+msgid "Start tracking your child's growth by adding the first record."
+msgstr "Start tracking your child's growth by adding the first record."
+
+msgid "Add First Record"
+msgstr "Add First Record"
+
+msgid "Confidential Health Information"
+msgstr "Confidential Health Information"
+
+msgid "This page contains protected health information. Access is logged for security purposes."
+msgstr "This page contains protected health information. Access is logged for security purposes."
+
+msgid "Verified Digital Health Card"
+msgstr "Verified Digital Health Card"
+
+msgid "Growth History"
+msgstr "Growth History"
+
+msgid "Vaccination Records"
+msgstr "Vaccination Records"
+
+msgid "Scheduled Date"
+msgstr "Scheduled Date"
+
+msgid "Powered by Child Vaccination Management System"
+msgstr "Powered by Child Vaccination Management System"
+
+msgid "Passwords do not match."
+msgstr "Passwords do not match."
+
+msgid "Username already exists."
+msgstr "Username already exists."
+
+msgid "Doctor registered successfully."
+msgstr "Doctor registered successfully."
+
+msgid "Patient registered successfully."
+msgstr "Patient registered successfully."
+
+msgid "Invalid role."
+msgstr "Invalid role."
+
+msgid "Invalid credentials."
+msgstr "Invalid credentials."
+
+msgid "Vaccination added successfully."
+msgstr "Vaccination added successfully."
+
+msgid "Vaccination updated successfully."
+msgstr "Vaccination updated successfully."
+
+msgid "Vaccination deleted successfully."
+msgstr "Vaccination deleted successfully."
+
+msgid "Vaccination booked successfully! Your appointment is pending approval."
+msgstr "Vaccination booked successfully! Your appointment is pending approval."
+
+msgid "Booking approved successfully."
+msgstr "Booking approved successfully."
+
+msgid "Booking rejected successfully."
+msgstr "Booking rejected successfully."
+
+msgid "Booking accepted successfully."
+msgstr "Booking accepted successfully."
+
+msgid "This booking is already processed."
+msgstr "This booking is already processed."
+
+msgid "Vaccination booked successfully for patient!"
+msgstr "Vaccination booked successfully for patient!"
+
+msgid "Child added successfully. Digital Health Card generated."
+msgstr "Child added successfully. Digital Health Card generated."
+
+msgid "Child profile updated successfully."
+msgstr "Child profile updated successfully."
+
+msgid "Child profile deleted successfully."
+msgstr "Child profile deleted successfully."
+
+msgid "Growth record added successfully."
+msgstr "Growth record added successfully."
+
+msgid "Profile Info"
+msgstr "Profile Info"
+
+msgid "Email:"
+msgstr "Email:"
+
+msgid "Role:"
+msgstr "Role:"
+
+msgid "No children added yet."
+msgstr "No children added yet."
+
+msgid "Manage Children"
+msgstr "Manage Children"
+
+msgid "Upcoming Appointments"
+msgstr "Upcoming Appointments"
+
+msgid "Pending Appointments"
+msgstr "Pending Appointments"
+
+msgid "Booking Date"
+msgstr "Booking Date"
+
+msgid "Requested On"
+msgstr "Requested On"
+
+msgid "No pending appointments."
+msgstr "No pending appointments."
+
+msgid "Approved Appointments"
+msgstr "Approved Appointments"
+
+msgid "No approved appointments."
+msgstr "No approved appointments."
+
+msgid "You have not booked any vaccinations yet."
+msgstr "You have not booked any vaccinations yet."
+
+msgid "Book Your First Vaccination"
+msgstr "Book Your First Vaccination"
+
+msgid "Ask AI for Health Tips"
+msgstr "Ask AI for Health Tips"
+
+msgid "Ask a health-related question..."
+msgstr "Ask a health-related question..."
+
+msgid "Get Answer"
+msgstr "Get Answer"
+
+msgid "AI Answer:"
+msgstr "AI Answer:"
+
+msgid "Admin Panel"
+msgstr "Admin Panel"
+
+msgid "View Children"
+msgstr "View Children"
+
+msgid "Book Vaccination for Patient"
+msgstr "Book Vaccination for Patient"
+
+msgid "Add Vaccination"
+msgstr "Add Vaccination"
+
+msgid "View Vaccinations"
+msgstr "View Vaccinations"
+
+msgid "Total Doctors:"
+msgstr "Total Doctors:"
+
+msgid "Total Patients:"
+msgstr "Total Patients:"
+
+msgid "Total Children:"
+msgstr "Total Children:"
